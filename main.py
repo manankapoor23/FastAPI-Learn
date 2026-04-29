@@ -3,6 +3,7 @@ app = FastAPI()
 from pydantic import BaseModel
 from fastapi.params import Body
 from typing import Optional
+import random
 
 
 class Post(BaseModel):
@@ -31,7 +32,8 @@ def get_posts():
 ## this is the creating post api endpoint with POST , it returns a line which 
 @app.post("/posts")
 def create_post(post:Post):
-    print(post)
-    print(post.model_dump())
-    return {"data":post}
+    post_dict = post.model_dump()
+    post_dict['id']=random.randint(0,100000)
+    my_posts.append(post_dict)
+    return {"data":post_dict}
 
